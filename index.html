@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בוסני | Bussani</title>
+<style>
+_{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#;color:#111;text-align:center;padding-bottom:150px}
+button{-webkit-appearance:none;appearance:none;color:#111;font-family:Arial,sans-serif;cursor:pointer}
+header{padding:22px 14px 8px}.logo{width:230px;max-width:82%;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+h1{margin:10px 0 4px;font-size:32px}.sub{color:#555;margin:0 0 14px;line-height:1.6}
+.banner{background:#111;color:#fff;padding:14px;font-weight:bold;position:sticky;top:0;z-index:5;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;max-width:920px;margin:auto}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:8px;padding:8px}}
+.card{background:#fff;border:1px solid #eee;border-radius:22px;padding:12px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.box{background:linear-gradient(160deg,#,#);border-radius:18px;padding:12px 6px;position:relative}
+.shirtp{fill:#;stroke:#;stroke-width:1.5;transition:fill.25s}
+.det{fill:none;stroke:rgba(0,0,0,.28);stroke-width:1.4}
+.design{position:absolute;left:50%;top:37%;transform:translateX(-50%);width:33%;aspect-ratio:1;object-fit:cover;border-radius:9px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.card h3{margin:11px 0 2px;font-size:19px}.price{font-weight:bold}
+.label{font-size:13px;color:#666;margin:11px 0 5px}
+.opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.opts button{border:1px solid #aaa;background:#fff;border-radius:999px;padding:7px 12px;font-weight:bold}
+.opts http://button.on{background:#111;color:#fff;border-color:#111}
+.qty{display:flex;align-items:center;justify-content:center;gap:16px}
+.qty button{width:35px;height:35px;border-radius:50%;border:1px solid #aaa;background:#fff;font-size:19px}
+.add{width:100%;margin-top:13px;background:#111;color:#fff;border:0;border-radius:13px;padding:14px;font-weight:bold;font-size:16px}
+.add:active{transform:scale(.98)}
+.cartbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:12px;z-index:10;box-shadow:0 -4px 18px rgba(0,0,0,.08)}
+#checkout{display:block;width:100%;max-width:720px;margin:auto;background:#25D366;color:#fff;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:bold}
+#checkout:disabled{background:#bbb}
+#cartList{max-width:720px;margin:0 auto 8px;text-align:right;font-size:14px;max-height:120px;overflow:auto}
+#cartList div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee}
+#cartList button{background:none;border:0;color:#c00;font-weight:bold}
+footer{color:#777;padding:12px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<img class="logo" src="https://i.postimg.cc/0bqgw35R/---8337-2ece7e7e30fa.jpg" alt="בוסני">
+<h1>בוסני</h1>
+<p class="sub">חולצות אוברסייז<br>מקדימה לוגו קטן, מאחורה העיצוב בגדול</p>
+</header>
+<div class="banner">חולצה 40 ₪ &nbsp;|&nbsp; 3 ב-100 ₪ &nbsp;|&nbsp; כל ה-8 ב-250 ₪</div>
+<main class="grid" id="grid"></main>
+<footer>בוסני © כל הזכויות שמורות</footer>
+<div class="cartbar"><div id="cartList">הסל ריק</div><button id="checkout" disabled onclick="checkout()">לתשלום בוואטסאפ</button></div>
+
+<script>
+var products=[
+["בוסטטה","https://i.postimg.cc/6TZJTwXP/-1929---e71bc33e3811.jpg"],
+["בוסנאי","https://i.postimg.cc/F1S51m4w/----20101e723300.jpg"],
+["בוסיני","https://i.postimg.cc/z3hZ35rM/----c0d158719fa7.jpg"],
+["בוספיתה","https://i.postimg.cc/Cd8TdY0p/----f42ce2b284e4.jpg"],
+["בוסוני","https://i.postimg.cc/yWR4WBKH/----6d02792c75cc.jpg"],
+["בוסנטה","https://i.postimg.cc/s1Wd1yzR/----32fe4edd3bf4.jpg"],
+["בוסולטן","https://i.postimg.cc/BtF9ts3s/----8e970c212474.jpg"],
+["בוסני הבוסני","https://i.postimg.cc/w3N83HpZ/----d1bd77f81edb.jpg"]
+];
+var shirt='<svg viewBox="0 0 100 100" width="175" height="195"><path class="shirtp" d="M38 7 Q50 15 62 7 L83 13 L95 39 L79 47 L79 92 Q50 96 21 92 L21 47 L5 39 L17 13 Z"/><path class="det" d="M38 7 Q50 17 62 7 M21 47 L79 47 M24 88 Q50 92 76 88"/></svg>';
+var html="";
+http://products.forEach(function(p){
+html+='<div class="card" data-name="'+p[0]+'"><div class="box">'+shirt+'<img class="design" src="'+p[1]+'"></div>'
++'<h3>'+p[0]+'</h3><div class="price">40 ₪</div>'
++'<div class="label">צבע</div><div class="opts color"><button data-bg="#ffffff" onclick="pick(this)">לבן</button><button data-bg="#" onclick="pick(this)">שחור</button><button class="on" data-bg="#" onclick="pick(this)">קרם</button></div>'
++'<div class="label">מידה</div><div class="opts size"><button onclick="pick(this)">S</button><button onclick="pick(this)">M</button><button class="on" onclick="pick(this)">L</button><button onclick="pick(this)">XL</button></div>'
++'<div class="label">כמות</div><div class="qty"><button onclick="chg(this,-1)">−</button><b class="q">1</b><button onclick="chg(this,1)">+</button></div>'
++'<button class="add" onclick="add(this)">הוסף לסל</button></div>';
+});
+http://document.getElementById("grid").innerHTML=html;
+
+var cart=[];
+function pick(btn){
+ http://btn.parentNode.querySelectorAll("button").forEach(function(b){b.classList.remove("on")});
+ http://btn.classList.add("on");
+ if(btn.dataset.bg) http://btn.closest(".card").querySelector(".shirtp").style.fill=btn.dataset.bg;
+}
+function chg(btn,d){
+ var q=btn.parentNode.querySelector(".q");
+ http://q.textContent=Math.max(1,parseInt(q.textContent)+d);
+}
+function totalPrice(n){return n>=8?250+(n-8)_40:Math.floor(n/3)_100+(n%3)_40}
+function add(btn){
+ var c=btn.closest(".card");
+ var item={name:c.dataset.name,
+ color:c.querySelector(".color.on").textContent,
+ size:c.querySelector(".size.on").textContent,
+ qty:parseInt(c.querySelector(".q").textContent)};
+ var found=cart.find(function(i){return http://i.name==item.name&&i.color==item.color&&i.size==item.size});
+ if(found)found.qty+=item.qty;else http://cart.push(item);
+ render();
+}
+function removeItem(i){cart.splice(i,1);render()}
+function render(){
+ var n=cart.reduce(function(s,i){return s+i.qty},0),total=totalPrice(n);
+ http://document.getElementById("cartList").innerHTML=cart.length?
+ http://cart.map(function(i,k){return "<div><span>"+i.name+" | "+i.color+" | מידה "+i.size+" | כמות "+i.qty+'</span><button onclick="removeItem('+k+')">מחק</button></div>'}).join("")
+ +"<div><b>סה\"כ "+n+" חולצות</b><b>"+total+" ₪</b></div>":"הסל ריק";
+ var b=document.getElementById("checkout");
+ http://b.disabled=!cart.length;
+ http://b.textContent=cart.length?"לתשלום בוואטסאפ • "+total+" ₪":"לתשלום בוואטסאפ";
+}
+function checkout(){
+ var n=cart.reduce(function(s,i){return s+i.qty},0);
+ var msg="היי, אני רוצה להזמין מבוסני 🛒\n\n"
+ +cart.map(function(i,k){return (k+1)+". "+i.name+" | "+i.color+" | מידה "+i.size+" | כמות "+i.qty}).join("\n")
+ +"\n\nסה\"כ פריטים: "+n+"\nסה\"כ לתשלום: "+totalPrice(n)+" ₪";
+ http://location.href="https://wa.me/972584999722?text="+encodeURIComponent(msg);
+}
+</script>
+</body>
+</html>
