@@ -13,15 +13,17 @@ h1{margin:10px 0 4px;font-size:32px}.sub{color:#555;line-height:1.6}
 .banner{background:#111;color:#fff;padding:14px;font-weight:bold;position:sticky;top:0;z-index:5}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;max-width:920px;margin:auto}
 .card{background:#fff;border:1px solid #eee;border-radius:22px;padding:10px}
-.box{background:#;border-radius:18px;padding:6px 0 0;position:relative;overflow:hidden}
-.box svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 8px rgba(0,0,0,.22))}
-.shirtp{fill:#;stroke:rgba(0,0,0,.35);stroke-width:1.4;stroke-linejoin:round}
+.box{background:#;border-radius:18px;position:relative;overflow:hidden}
+.box svg{width:100%;height:auto;display:block}
+.shirtp{fill:#;stroke:rgba(0,0,0,.30);stroke-width:1.2;stroke-linejoin:round}
 .cwhite{fill:#ffffff !important}
 .cblack{fill:# !important}
 .ccream{fill:# !important}
-.det{fill:none;stroke:rgba(0,0,0,.28);stroke-width:1.6;stroke-linecap:round}
-.fold{fill:none;stroke:rgba(0,0,0,.10);stroke-width:5;stroke-linecap:round}
-.design{position:absolute;left:50%;top:27%;transform:translateX(-50%);width:43%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.det{fill:none;stroke:rgba(0,0,0,.30);stroke-width:1.4;stroke-linecap:round}
+.stitch{fill:none;stroke:rgba(0,0,0,.35);stroke-width:1;stroke-dasharray:3 3}
+.fold{fill:none;stroke:rgba(0,0,0,.13);stroke-width:6;stroke-linecap:round}
+.foldl{fill:none;stroke:rgba(255,255,255,.35);stroke-width:6;stroke-linecap:round}
+.design{position:absolute;left:50%;top:30%;transform:translateX(-50%);width:40%;aspect-ratio:1;object-fit:cover;border-radius:5px}
 .card h3{margin:11px 0 2px}.price{font-weight:bold}
 .label{font-size:13px;color:#666;margin:11px 0 5px}
 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
@@ -52,8 +54,8 @@ footer{color:#777;padding:12px;font-size:13px}
 <script>
 var names=["בוסטטה","בוסנאי","בוסיני","בוספיתה","בוסוני","בוסנטה","בוסולטן","בוסני הבוסני"];
 var imgs=["https://i.postimg.cc/6TZJTwXP/-1929---e71bc33e3811.jpg","https://i.postimg.cc/F1S51m4w/----20101e723300.jpg","https://i.postimg.cc/z3hZ35rM/----c0d158719fa7.jpg","https://i.postimg.cc/Cd8TdY0p/----f42ce2b284e4.jpg","https://i.postimg.cc/yWR4WBKH/----6d02792c75cc.jpg","https://i.postimg.cc/s1Wd1yzR/----32fe4edd3bf4.jpg","https://i.postimg.cc/BtF9ts3s/----8e970c212474.jpg","https://i.postimg.cc/w3N83HpZ/----d1bd77f81edb.jpg"];
-var d="M72 14 Q100 27 128 14 L168 28 L190 78 L152 94 L152 182 Q100 190 48 182 L48 94 L10 78 L32 28 Z";
-var shirt='<svg viewBox="0 0 200 200"><defs><linearGradient id="grad" x1="0" x2="1"><stop offset="0" stop-color="#000000" stop-opacity=".16"/><stop offset=".25" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".18"/></linearGradient></defs><path class="shirtp ccream" d="'+d+'"/><path fill="url(#grad)" d="'+d+'"/><path class="fold" d="M62 105 Q66 140 62 175"/><path class="fold" d="M138 105 Q134 140 138 175"/><path class="det" d="M72 14 Q100 29 128 14"/><path class="det" d="M72 20 Q100 35 128 20"/><path class="det" d="M18 68 L52 82"/><path class="det" d="M182 68 L148 82"/><path class="det" d="M48 172 Q100 180 152 172"/></svg>';
+var d="M74 12 Q100 22 126 12 L164 40 L193 90 L158 107 L160 186 Q100 192 40 186 L42 107 L7 90 L36 40 Z";
+var shirt='<svg viewBox="0 0 200 200"><defs><linearGradient id="grad" x1="0" x2="1"><stop offset="0" stop-color="#000000" stop-opacity=".18"/><stop offset=".22" stop-color="#ffffff" stop-opacity=".28"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset=".8" stop-color="#ffffff" stop-opacity=".14"/><stop offset="1" stop-color="#000000" stop-opacity=".20"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs><path class="shirtp ccream" d="'+d+'"/><path fill="url(#grad)" d="'+d+'"/><g filter="url(#soft)"><path class="fold" d="M58 112 Q62 148 58 182"/><path class="foldl" d="M70 112 Q73 148 70 182"/><path class="fold" d="M142 112 Q138 148 142 182"/><path class="foldl" d="M130 112 Q127 148 130 182"/><path class="fold" d="M48 96 Q70 104 86 100"/><path class="fold" d="M152 96 Q130 104 114 100"/></g><path class="det" d="M74 12 Q100 24 126 12"/><path class="det" d="M74 18 Q100 30 126 18"/><path class="stitch" d="M74 23 Q100 35 126 23"/><path class="det" d="M42 107 L36 40"/><path class="det" d="M158 107 L164 40"/><path class="stitch" d="M14 83 L46 98"/><path class="stitch" d="M186 83 L154 98"/><path class="stitch" d="M41 178 Q100 184 159 178"/></svg>';
 var html="";
 for(var i=0;i<8;i++){
 html+='<div class="card" data-name="'+names[i]+'"><div class="box">'+shirt+'<img class="design" src="'+imgs[i]+'"></div><h3>'+names[i]+'</h3><div class="price">40 ₪</div><div class="label">צבע</div><div class="opts color"><button onclick="pickColor(this,\'cwhite\')">לבן</button><button onclick="pickColor(this,\'cblack\')">שחור</button><button class="sel" onclick="pickColor(this,\'ccream\')">קרם</button></div><div class="label">מידה</div><div class="opts size"><button onclick="pick(this)">S</button><button onclick="pick(this)">M</button><button class="sel" onclick="pick(this)">L</button><button onclick="pick(this)">XL</button></div><div class="label">כמות</div><div class="qty"><button onclick="chg(this,-1)">-</button><b class="q">1</b><button onclick="chg(this,1)">+</button></div><button class="add" onclick="add(this)">הוסף לסל</button></div>';
