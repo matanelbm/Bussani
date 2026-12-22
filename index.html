@@ -12,11 +12,14 @@ header{padding:22px 14px 8px}.logo{width:230px;max-width:82%;border-radius:50%}
 h1{margin:10px 0 4px;font-size:32px}.sub{color:#555;line-height:1.6}
 .banner{background:#111;color:#fff;padding:14px;font-weight:bold;position:sticky;top:0;z-index:5}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;max-width:920px;margin:auto}
-.card{background:#fff;border:1px solid #ddd;border-radius:22px;padding:12px}
-.box{background:#;border-radius:18px;padding:12px 6px;position:relative}
-.shirtp{fill:#;stroke:#444444;stroke-width:2}
-.det{fill:none;stroke:#444444;stroke-width:1.4}
-.design{position:absolute;left:50%;top:37%;transform:translateX(-50%);width:33%;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.card{background:#fff;border:1px solid #ddd;border-radius:22px;padding:12px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.box{background:#;border-radius:18px;padding:14px 6px 8px;position:relative}
+.box svg{filter:drop-shadow(0 10px 10px rgba(0,0,0,.28))}
+.shirtp{fill:#;stroke:#;stroke-width:1.6;stroke-linejoin:round}
+.shade{fill:rgba(0,0,0,.10)}
+.light{fill:rgba(255,255,255,.20)}
+.det{fill:none;stroke:rgba(0,0,0,.35);stroke-width:1.3;stroke-linecap:round}
+.design{position:absolute;left:50%;top:36%;transform:translateX(-50%);width:34%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 10px rgba(0,0,0,.30)}
 .card h3{margin:11px 0 2px}.price{font-weight:bold}
 .label{font-size:13px;color:#666;margin:11px 0 5px}
 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
@@ -47,10 +50,10 @@ footer{color:#777;padding:12px;font-size:13px}
 <script>
 var names=["בוסטטה","בוסנאי","בוסיני","בוספיתה","בוסוני","בוסנטה","בוסולטן","בוסני הבוסני"];
 var imgs=["https://i.postimg.cc/6TZJTwXP/-1929---e71bc33e3811.jpg","https://i.postimg.cc/F1S51m4w/----20101e723300.jpg","https://i.postimg.cc/z3hZ35rM/----c0d158719fa7.jpg","https://i.postimg.cc/Cd8TdY0p/----f42ce2b284e4.jpg","https://i.postimg.cc/yWR4WBKH/----6d02792c75cc.jpg","https://i.postimg.cc/s1Wd1yzR/----32fe4edd3bf4.jpg","https://i.postimg.cc/BtF9ts3s/----8e970c212474.jpg","https://i.postimg.cc/w3N83HpZ/----d1bd77f81edb.jpg"];
-var shirt='<svg viewBox="0 0 100 100" width="175" height="195"><path class="shirtp" d="M38 7 Q50 15 62 7 L83 13 L95 39 L79 47 L79 92 Q50 96 21 92 L21 47 L5 39 L17 13 Z"/><path class="det" d="M38 7 Q50 17 62 7 M21 47 L79 47"/></svg>';
+var shirt='<svg viewBox="0 0 120 120" width="180" height="200"><path class="shirtp" d="M45 8 Q60 17 75 8 L97 15 L112 44 L92 54 L92 108 Q60 113 28 108 L28 54 L8 44 L23 15 Z"/><path class="shade" d="M28 54 L40 50 L40 110 Q34 109 28 108 Z"/><path class="shade" d="M92 54 L80 50 L80 110 Q86 109 92 108 Z"/><path class="light" d="M48 20 L72 20 L72 108 L48 108 Z"/><path class="det" d="M45 8 Q60 19 75 8"/><path class="det" d="M45 12 Q60 23 75 12"/><path class="det" d="M14 39 L32 48"/><path class="det" d="M106 39 L88 48"/><path class="det" d="M28 102 Q60 107 92 102"/><path class="det" d="M38 62 Q40 82 38 100"/><path class="det" d="M82 62 Q80 82 82 100"/></svg>';
 var html="";
 for(var i=0;i<8;i++){
-html+='<div class="card" data-name="'+names[i]+'"><div class="box">'+shirt+'<img class="design" src="'+imgs[i]+'"></div><h3>'+names[i]+'</h3><div class="price">40 ₪</div><div class="label">צבע</div><div class="opts color"><button data-bg="#ffffff" onclick="pick(this)">לבן</button><button data-bg="#" onclick="pick(this)">שחור</button><button class="sel" data-bg="#" onclick="pick(this)">קרם</button></div><div class="label">מידה</div><div class="opts size"><button onclick="pick(this)">S</button><button onclick="pick(this)">M</button><button class="sel" onclick="pick(this)">L</button><button onclick="pick(this)">XL</button></div><div class="label">כמות</div><div class="qty"><button onclick="chg(this,-1)">-</button><b class="q">1</b><button onclick="chg(this,1)">+</button></div><button class="add" onclick="add(this)">הוסף לסל</button></div>';
+html+='<div class="card" data-name="'+names[i]+'"><div class="box">'+shirt+'<img class="design" src="'+imgs[i]+'"></div><h3>'+names[i]+'</h3><div class="price">40 ₪</div><div class="label">צבע</div><div class="opts color"><button onclick="pickColor(this,\'#ffffff\')">לבן</button><button onclick="pickColor(this,\'#\')">שחור</button><button class="sel" onclick="pickColor(this,\'#\')">קרם</button></div><div class="label">מידה</div><div class="opts size"><button onclick="pick(this)">S</button><button onclick="pick(this)">M</button><button class="sel" onclick="pick(this)">L</button><button onclick="pick(this)">XL</button></div><div class="label">כמות</div><div class="qty"><button onclick="chg(this,-1)">-</button><b class="q">1</b><button onclick="chg(this,1)">+</button></div><button class="add" onclick="add(this)">הוסף לסל</button></div>';
 }
 document["getElementById"] ("grid")["innerHTML"]=html;
 var cart=[];
@@ -58,8 +61,12 @@ function pick(btn){
 var bs=btn["parentNode"]["getElementsByTagName"] ("button");
 for(var i=0;i<bs["length"];i++)bs[i]["className"]="";
 btn["className"]="sel";
-var bg=btn["getAttribute"] ("data-bg");
-if(bg){var c=btn;while(c["className"]!="card")c=c["parentNode"];c["getElementsByClassName"] ("shirtp")[0]["style"]["fill"]=bg;}
+}
+function pickColor(btn,bg){
+pick(btn);
+var card=btn["parentNode"]["parentNode"];
+card["getElementsByClassName"] ("shirtp")[0]["setAttribute"] ("fill",bg);
+card["getElementsByClassName"] ("shirtp")[0]["style"]["fill"]=bg;
 }
 function chg(btn,d){
 var q=btn["parentNode"]["getElementsByClassName"] ("q")[0];
@@ -75,7 +82,7 @@ for(var i=8;i<n;i++)total+=40;
 return total;
 }
 function add(btn){
-var c=btn;while(c["className"]!="card")c=c["parentNode"];
+var c=btn["parentNode"];
 var nm=c["getAttribute"] ("data-name");
 var color=c["getElementsByClassName"] ("color")[0]["getElementsByClassName"] ("sel")[0]["innerHTML"];
 var size=c["getElementsByClassName"] ("size")[0]["getElementsByClassName"] ("sel")[0]["innerHTML"];
