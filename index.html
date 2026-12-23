@@ -57,7 +57,21 @@ footer{color:rgb(119,119,119);padding:12px;font-size:13px}
 <div class="cartbar"><div id="cartList">הסל ריק</div><div class="coupon"><input id="couponInput" placeholder="קוד קופון"><button onclick="applyCoupon()">הפעל</button></div><div id="couponMsg"></div><button id="checkout" disabled onclick="checkout()">לתשלום בוואטסאפ</button></div>
 <script>
 var names=["בוסני הבוסני","בוסוני","בוסופגנייה","בוסנדוויץ'","בוסנאי","בוסבתא","בוסטטה","בוסנטה","בוסולטן","בוספיתה","בוסאני","בוסרטן","בוסקסי","בוסיני"];
-var imgs=["https://i.postimg.cc/rznBVzWw/----3cfc72839cab.jpg","https://i.postimg.cc/PPCBPhzP/----c77dd22175b1.jpg","https://i.postimg.cc/4mYrmZbK/----331b8e1a84a9.jpg","https://i.postimg.cc/hhykDhxB/-9908---ad0d623f65a2.jpg","https://i.postimg.cc/3WSs8Wp8/--4888-8566-36baa5aade06.jpg","https://i.postimg.cc/6y8DywL8/----95f3c29b6ee5.jpg","https://i.postimg.cc/0bzLbxdw/--4259--e8cc49a0e898.jpg","https://i.postimg.cc/Yjn5rjgp/----b5e3e067c1ec.jpg","https://i.postimg.cc/mtP0tRNb/----5c168896c28d.jpg","https://i.postimg.cc/KR1dRFrc/---9631-ab197cef7ac5.jpg","https://i.postimg.cc/BXjdXscb/-6269---d54b80c1c020.jpg","https://i.postimg.cc/BtYrStDZ/----9aa15b7da64f.jpg","https://i.postimg.cc/K4q6G4Lk/-5216-4128--59f40ea55e8a.jpg","https://i.postimg.cc/jCgpxCNW/--4152--5bb142b3f7ba.jpg"];
+var imgs=[];
+imgs["push"] ("https://i.postimg.cc/rznBVzWw/--"+"--3cfc72839cab.jpg");
+imgs["push"] ("https://i.postimg.cc/PPCBPhzP/--"+"--c77dd22175b1.jpg");
+imgs["push"] ("https://i.postimg.cc/4mYrmZbK/--"+"--331b8e1a84a9.jpg");
+imgs["push"] ("https://i.postimg.cc/hhykDhxB/-9908-"+"--ad0d623f65a2.jpg");
+imgs["push"] ("https://i.postimg.cc/3WSs8Wp8/--"+"4888-8566-36baa5aade06.jpg");
+imgs["push"] ("https://i.postimg.cc/6y8DywL8/--"+"--95f3c29b6ee5.jpg");
+imgs["push"] ("https://i.postimg.cc/0bzLbxdw/--"+"4259--e8cc49a0e898.jpg");
+imgs["push"] ("https://i.postimg.cc/Yjn5rjgp/--"+"--b5e3e067c1ec.jpg");
+imgs["push"] ("https://i.postimg.cc/mtP0tRNb/--"+"--5c168896c28d.jpg");
+imgs["push"] ("https://i.postimg.cc/KR1dRFrc/--"+"-9631-ab197cef7ac5.jpg");
+imgs["push"] ("https://i.postimg.cc/BXjdXscb/-6269-"+"--d54b80c1c020.jpg");
+imgs["push"] ("https://i.postimg.cc/BtYrStDZ/--"+"--9aa15b7da64f.jpg");
+imgs["push"] ("https://i.postimg.cc/K4q6G4Lk/-5216-"+"4128--59f40ea55e8a.jpg");
+imgs["push"] ("https://i.postimg.cc/jCgpxCNW/--"+"4152--5bb142b3f7ba.jpg");
 var d="M74 12 Q100 22 126 12 L164 40 L193 90 L158 107 L160 186 Q100 192 40 186 L42 107 L7 90 L36 40 Z";
 var shirt='<svg viewBox="0 0 200 200"><defs><linearGradient id="grad" x1="0" x2="1"><stop offset="0" stop-color="#000000" stop-opacity=".18"/><stop offset=".22" stop-color="#ffffff" stop-opacity=".28"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset=".8" stop-color="#ffffff" stop-opacity=".14"/><stop offset="1" stop-color="#000000" stop-opacity=".20"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs><path class="shirtp ccream" d="'+d+'"/><path fill="url(#grad)" d="'+d+'"/><g filter="url(#soft)"><path class="fold" d="M58 112 Q62 148 58 182"/><path class="foldl" d="M70 112 Q73 148 70 182"/><path class="fold" d="M142 112 Q138 148 142 182"/><path class="foldl" d="M130 112 Q127 148 130 182"/><path class="fold" d="M48 96 Q70 104 86 100"/><path class="fold" d="M152 96 Q130 104 114 100"/></g><path class="det" d="M74 12 Q100 24 126 12"/><path class="det" d="M74 18 Q100 30 126 18"/><path class="stitch" d="M74 23 Q100 35 126 23"/><path class="det" d="M42 107 L36 40"/><path class="det" d="M158 107 L164 40"/><path class="stitch" d="M14 83 L46 98"/><path class="stitch" d="M186 83 L154 98"/><path class="stitch" d="M41 178 Q100 184 159 178"/></svg>';
 var html="";
@@ -67,6 +81,11 @@ html+='<div class="card" data-name="'+names[i]+'"><div class="box">'+shirt+'<img
 document["getElementById"] ("grid")["innerHTML"]=html;
 var cart=[];
 var couponOn=false;
+function m(a,b){
+var s=0;
+for(var i=0;i<b;i++)s+=a;
+return s;
+}
 function pick(btn){
 var bs=btn["parentNode"]["getElementsByTagName"] ("button");
 for(var i=0;i<bs["length"];i++)bs[i]["className"]="";
@@ -84,12 +103,12 @@ if(n<1)n=1;
 q["innerHTML"]=n;
 }
 function totalPrice(n){
-var best=n_70;
-for(var a=0;a_3<=n;a++){
-for(var b=0;b_5<=n;b++){
-var used=a_3+b_5;
+var best=m(n,70);
+for(var a=0;m(a,3)<=n;a++){
+for(var b=0;m(b,5)<=n;b++){
+var used=m(a,3)+m(b,5);
 if(used<=n){
-var t=a_200+b_300+(n-used)_70;
+var t=m(a,200)+m(b,300)+m(n-used,70);
 if(t<best)best=t;
 }
 }
@@ -98,20 +117,20 @@ return best;
 }
 function finalPrice(n){
 var t=totalPrice(n);
-if(couponOn)t=Math["round"] (t*0.9);
+if(couponOn)t=t-Math["round"] (t/10);
 return t;
 }
 function applyCoupon(){
 var v=document["getElementById"] ("couponInput")["value"]["trim"] ()["toLowerCase"] ();
-var m=document["getElementById"] ("couponMsg");
+var msg=document["getElementById"] ("couponMsg");
 if(v=="shneor10"){
 couponOn=true;
-m["innerHTML"]="הקופון הופעל, 10% הנחה";
-m["style"]["color"]="rgb(0,140,0)";
+msg["innerHTML"]="הקופון הופעל, 10% הנחה";
+msg["style"]["color"]="rgb(0,140,0)";
 }else{
 couponOn=false;
-m["innerHTML"]="קוד לא תקין";
-m["style"]["color"]="rgb(204,0,0)";
+msg["innerHTML"]="קוד לא תקין";
+msg["style"]["color"]="rgb(204,0,0)";
 }
 render();
 }
